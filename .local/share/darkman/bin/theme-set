@@ -4,12 +4,12 @@
 # set -ue
 
 THEME_DIR="$HOME/.local/share/darkman"
-MODE="${1:-}"
+THEME="${1:-}"
 
 warn() { printf 'theme-set: WARNING: %s\n' "$*" >&2; }
 log()  { printf 'theme-set: %s\n' "$*"; }
 
-case "$MODE" in
+case "$THEME" in
 	dark|light) ;;
 	*)
 		echo "Usage: theme-set <dark|light>" >&2
@@ -17,10 +17,18 @@ case "$MODE" in
 		;;
 esac
 
-SRC="$THEME_DIR/themes/$MODE"
+# MODE is the light/dark variant of the theme (dark or light).
+case "$THEME" in
+	*dark) MODE=dark ;;
+	*)     MODE=light ;;
+esac
+
+SRC="$THEME_DIR/themes/$THEME"
+[ -d "$SRC" ] || { warn "theme not found: $SRC"; exit 1; }
 
 mkdir -p "$THEME_DIR" 2>/dev/null || true
 printf '%s\n' "$MODE" > "$THEME_DIR/mode"
+printf '%s\n' "$THEME" > "$THEME_DIR/theme"
 
 ## Helpers
 
@@ -117,8 +125,9 @@ copy_file() {
 ## Application handlers
 
 apply_mango() {
+	mkdir -p "$HOME/.config/mango" 2>/dev/null || true
 	copy_file "$SRC/mango.conf" "$HOME/.config/mango/theme.conf"
-	echo "$MODE" > "$HOME/.config/mango/mode"
+	printf '%s\n' "$MODE" > "$HOME/.config/mango/mode" || warn "failed writing mango mode"
 	return 0
 }
 
@@ -209,6 +218,10 @@ apply_nvim() {
 		warn "failed writing ~/.config/nvim/modus_state"
 	fi
 
+	# Full theme name (e.g. gruvbox-dark) for nvim configs that want it.
+	printf '%s\n' "$THEME" > "$HOME/.config/nvim/theme_name" 2>/dev/null ||
+		warn "failed writing ~/.config/nvim/theme_name"
+
 	# WARNING:
 	# Neovim does not safely handle SIGUSR1 by default unless your config
 	# explicitly sets that up.
@@ -231,11 +244,6 @@ apply_btop() {
 apply_qt() {
 	copy_file "$SRC/qt5ct.conf" "$HOME/.config/qt5ct/color.conf"
 	copy_file "$SRC/qt6ct.conf" "$HOME/.config/qt6ct/color.conf"
-
-	# Usually not necessary.
-	app_signal USR1 qt5ct
-	app_signal USR1 qt6ct
-
 	return 0
 }
 
@@ -343,29 +351,31 @@ do
 	fi
 done
 
-# Reload or Change env
-export GTK_THEME="Adwaita:$MODE"
-dbus-update-activation-environment --systemd GTK_THEME
+# Reload Mango or Change env after config/theme files have been written.
+if have mmsg; then
+	export GTK_THEME="Adwaita:$MODE"
+	dbus-update-activation-environment --systemd GTK_THEME
 
-# INFO:
-#   * Changing theme don't take effect on the file_picker from
-#     XDG_DESKTOP_PORTAL_GTK without restarting them.
-#   * Restarting portal can break recording or screen-sharing.
-systemctl --user restart xdg-desktop-portal-gtk.service xdg-desktop-portal-wlr.service xdg-desktop-portal.service
+	# INFO:
+	#   * Changing theme don't take effect on the file_picker from
+	#     XDG_DESKTOP_PORTAL_GTK without restarting them.
+	#   * Restarting portal can break recording or screen-sharing.
+	stop_app polkit-gnome-au
+	# /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 &
+	spawn /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
+	systemctl --user restart xdg-desktop-portal-gtk.service # xdg-desktop-portal-wlr.service xdg-desktop-portal.service
+fi
 
-# Reload MangoWM
+# Reload MangoWM if running
 if have mmsg; then
 	mmsg dispatch reload_config >/dev/null 2>&1 || true
 fi
 
 # Optional notification.
 if have notify-send; then
-	case "$MODE" in
-		dark)  label="Dark" ;;
-		light) label="Light" ;;
-	esac
+	label="$THEME"
 
-	notify-send -u low "Theme Changed" "$label mode activated" \
+	notify-send -u low "Theme Changed" "$label activated" \
 		>/dev/null 2>&1 || true
 fi
 

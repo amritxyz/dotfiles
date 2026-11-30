@@ -27,6 +27,7 @@ swaybg -c "$BG" >/dev/null 2>&1 &
 
 # Polkit authentication
 systemctl --user start polkit-qt6 >/dev/null 2>&1 &
+/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 &
 
 # DBus & systemd environments
 dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP GTK_THEME="$GTK_THEME" >/dev/null 2>&1 &

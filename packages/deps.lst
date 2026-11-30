@@ -1,4 +1,5 @@
 libnotify
+polkit-gnome
 adwaita-icon-theme
 qt5-wayland
 qt5ct

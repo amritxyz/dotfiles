@@ -218,10 +218,6 @@ apply_nvim() {
 		warn "failed writing ~/.config/nvim/modus_state"
 	fi
 
-	# Full theme name (e.g. gruvbox-dark) for nvim configs that want it.
-	printf '%s\n' "$THEME" > "$HOME/.config/nvim/theme_name" 2>/dev/null ||
-		warn "failed writing ~/.config/nvim/theme_name"
-
 	# WARNING:
 	# Neovim does not safely handle SIGUSR1 by default unless your config
 	# explicitly sets that up.

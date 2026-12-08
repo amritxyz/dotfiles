@@ -1,6 +1,6 @@
 include=~/.config/mako/color
 
-font=monospace 10
+font=monospace 11
 border-size=2
 border-radius=0
 icons=0

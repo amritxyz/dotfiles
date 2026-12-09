@@ -18,20 +18,6 @@ else
     BG="ffffff"
 fi
 
-# Terminal daemon
-foot --server >/dev/null 2>&1 &
-
-# Status bar and background
-waybar >/dev/null 2>&1 &
-swaybg -c "$BG" >/dev/null 2>&1 &
-
-# Polkit authentication
-systemctl --user start polkit-qt6 >/dev/null 2>&1 &
-/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 &
-
-# DBus & systemd environments
-dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP GTK_THEME="$GTK_THEME" >/dev/null 2>&1 &
-
 # GNOME / GTK settings
 gsettings set org.gnome.desktop.interface color-scheme "$COLOR_SCHEME"
 gsettings set org.gnome.desktop.interface gtk-theme "$GTK_NAME"
@@ -51,3 +37,12 @@ systemctl --user restart xdg-desktop-portal >/dev/null 2>&1 &
 # Clipboard management
 wl-clip-persist --clipboard regular --reconnect-tries 0 >/dev/null 2>&1 &
 wl-paste --type text --watch cliphist store >/dev/null 2>&1 &
+
+# Environment first, so services inherit it
+dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY XDG_CURRENT_DESKTOP GTK_THEME="$GTK_THEME"
+systemctl --user restart xdg-desktop-portal &
+
+foot --server >/dev/null 2>&1 &
+waybar >/dev/null 2>&1 &
+swaybg -c "$BG" >/dev/null 2>&1 &
+/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 &

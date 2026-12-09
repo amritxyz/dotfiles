@@ -12,4 +12,5 @@ bc
 tree
 dmidecode
 bash-completion
+pass
 github-cli

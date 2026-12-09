@@ -14,3 +14,4 @@ dmidecode
 bash-completion
 pass
 github-cli
+tree-sitter-cli

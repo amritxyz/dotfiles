@@ -2,7 +2,7 @@
 #
 # pass-setup.sh - set up GPG + pass from scratch.
 #
-#   * configures gpg-agent with pinentry-curses
+#   * configures gpg-agent with pinentry-fuzzel
 #   * creates a new GPG key OR imports an existing private key OR reuses a key
 #   * runs `pass init <fingerprint>`
 #   * collects passwords via a temporary file (in RAM when possible), stores each
@@ -140,8 +140,8 @@ check_deps() {
 	command -v gpg >/dev/null 2>&1 || _cd_missing="$_cd_missing gnupg"
 	command -v gpgconf >/dev/null 2>&1 || _cd_missing="$_cd_missing gnupg"
 	command -v pass >/dev/null 2>&1 || _cd_missing="$_cd_missing pass"
-	PINENTRY="$(command -v pinentry-curses || true)"
-	[ -n "$PINENTRY" ] || _cd_missing="$_cd_missing pinentry-curses"
+	PINENTRY="$(command -v pinentry-fuzzel || true)"
+	[ -n "$PINENTRY" ] || _cd_missing="$_cd_missing pinentry-fuzzel"
 	if [ -n "$_cd_missing" ]; then
 		printf 'Missing: %s\n' "$(printf '%s\n' $_cd_missing | sort -u | tr '\n' ' ')" >&2
 		echo "Install e.g.:  Debian/Ubuntu: sudo apt install gnupg pass pinentry-curses" >&2

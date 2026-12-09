@@ -2,7 +2,7 @@ if [ -f ~/.config/shell/bashrc ]; then
 	. ~/.config/shell/bashrc
 fi
 
-if [ -f ~/.config/shell/bashrc ]; then
+if [ -f ~/.config/shell/aliasrc ]; then
 	. ~/.config/shell/aliasrc
 fi
 
@@ -27,6 +27,8 @@ export GOPATH="$XDG_DATA_HOME/go"
 export GOMODCACHE="$XDG_CACHE_HOME/go/mod"
 export GTK2_RC_FILES="$XDG_CONFIG_HOME/gtk-2.0/gtkrc":"$XDG_CONFIG_HOME/gtk-2.0/gtkrc.mine"
 export GNUPGHOME="$XDG_CONFIG_HOME/gnupg"
+export SSH_AUTH_SOCK="$(gpgconf --list-dirs agent-ssh-socket)"
+export GPG_TTY="$(tty 2>/dev/null)"
 export PYTHONSTARTUP="$HOME/.config/python/pythonrc"
 export PYTHON_HISTORY="$XDG_STATE_HOME/python_history"
 export PYTHONPYCACHEPREFIX="$XDG_CACHE_HOME/python"
@@ -48,5 +50,9 @@ export SQLITE_HISTORY="$XDG_DATA_HOME/sqlite_history"
 # Android tools
 export ANDROID_HOME="$HOME/Android/Sdk"
 export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
+
+# Sync GTK_THEME with current mode before session start
+THEME_MODE=$(cat ~/.config/mango/mode 2>/dev/null || cat ~/.local/share/darkman/mode 2>/dev/null || echo "light")
+export GTK_THEME="Adwaita:$THEME_MODE"
 
 [[ "$(fgconsole 2>/dev/null)" -eq 1 ]] && exec mango > /dev/null 2>&1

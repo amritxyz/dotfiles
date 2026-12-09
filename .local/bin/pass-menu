@@ -1,0 +1,28 @@
+#!/bin/sh
+# pass-menu – select a pass entry with fuzzel and copy it to the clipboard
+# (equivalent of the classic passmenu / pass-dmenu)
+
+export PASSWORD_STORE_CLIP_TIME="${PASSWORD_STORE_CLIP_TIME:-10}"
+export GNUPGHOME="${GNUPGHOME:-$HOME/.config/gnupg}"
+export PASSWORD_STORE_DIR="${PASSWORD_STORE_DIR:-$HOME/.password-store}"
+
+prefix="${PASSWORD_STORE_DIR%/}"
+
+[ -d "$prefix" ] || exit 1
+
+password=$(
+    find "$prefix" -name '*.gpg' -type f -print |
+    awk -v p="$prefix/" '
+        index($0, p) == 1 {
+            s = substr($0, length(p) + 1)
+            sub(/\.gpg$/, "", s)
+            print s
+        }
+    ' |
+    sort |
+    fuzzel --dmenu --prompt "Key: " "$@"
+)
+
+[ -n "$password" ] || exit 0
+
+pass show -c "$password" 2>/dev/null

@@ -1,0 +1,80 @@
+#!/bin/sh
+# pass-type – pick a pass entry with fuzzel and type its first line with wtype.
+# Restarts gpg-agent if necessary and notifies on success / failure.
+
+set -eu
+
+export GNUPGHOME="${GNUPGHOME:-$HOME/.config/gnupg}"
+STORE="${PASSWORD_STORE_DIR:-$HOME/.password-store}"
+
+notify() {
+    # $1 = urgency (low|normal|critical), $2 = message
+    command -v notify-send >/dev/null 2>&1 &&
+        notify-send -u "${1:-normal}" "pass-type" "$2"
+}
+
+# Optional screen freeze (wl-present)
+frozen=0
+if command -v pgrep >/dev/null 2>&1 && pgrep -x wl-present >/dev/null 2>&1; then
+    wl-present freeze
+    frozen=1
+fi
+unfreeze() {
+    [ "$frozen" = 1 ] && wl-present unfreeze
+    frozen=0
+}
+trap unfreeze EXIT
+
+# Ensure gpg-agent is alive
+if ! gpg-connect-agent --no-autostart /bye >/dev/null 2>&1; then
+    gpgconf --launch gpg-agent
+
+    i=0
+    while [ "$i" -lt 20 ]; do
+        gpg-connect-agent --no-autostart /bye >/dev/null 2>&1 && break
+        sleep 1
+        i=$((i + 1))
+    done
+
+    if ! gpg-connect-agent --no-autostart /bye >/dev/null 2>&1; then
+        notify critical "Could not start gpg-agent"
+        exit 1
+    fi
+fi
+
+[ -d "$STORE" ] || {
+    notify critical "Password store not found: $STORE"
+    exit 1
+}
+
+# Build the list
+name=$(
+    find "$STORE" -name '*.gpg' -type f -print |
+    sed "s|^$STORE/||; s|\.gpg$||" |
+    sort |
+    fuzzel -w 50% -l 10 --no-mouse --dmenu --match-mode=exact --no-sort
+) || true
+
+[ -n "${name:-}" ] || exit 0
+
+# Unfreeze before pinentry appears
+unfreeze
+
+# Decrypt
+if ! out=$(pass show "$name" 2>/dev/null); then
+    notify critical "Could not decrypt '$name' (wrong or cancelled passphrase?)"
+    exit 1
+fi
+
+# Type only the first line
+if printf '%s\n' "$out" | {
+    IFS= read -r first_line || true
+    printf '%s' "$first_line"
+} | wtype -; then
+    notify low "Typed: $name"
+else
+    notify critical "Failed to type password for '$name'"
+    exit 1
+fi
+
+unset out

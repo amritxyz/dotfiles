@@ -12,3 +12,8 @@ man() {
 	GROFF_NO_SGR=1 \
 	command man "$@"
 }
+
+psql() {
+	[ -d "$XDG_CONFIG_HOME/pg" ] || { mkdir -p "$XDG_CONFIG_HOME/pg" && chmod 700 "$XDG_CONFIG_HOME/pg"; }
+	command psql "$@"
+}

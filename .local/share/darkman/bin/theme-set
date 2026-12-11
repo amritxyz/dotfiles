@@ -126,6 +126,9 @@ apply_mango() {
 
 apply_gtk() {
 	if have gsettings; then
+		copy_file "$SRC/gtk.ini" "$HOME/.config/gtk-3.0/settings.ini"
+		copy_file "$SRC/gtk.ini" "$HOME/.config/gtk-4.0/settings.ini"
+
 		if [ "$THEME" = "dark" ]; then
 			GTK_NAME="Adwaita-dark"
 		else
@@ -224,8 +227,7 @@ apply_nvim() {
 apply_btop() {
 	copy_file "$SRC/btop.theme" "$HOME/.config/btop/themes/color.theme"
 
-	# btop does not support live reload by SIGUSR1
-	# app_signal USR1 btop
+	app_signal USR2 btop
 
 	return 0
 }

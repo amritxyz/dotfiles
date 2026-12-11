@@ -1,1 +1,11 @@
-swaybg -c ffffff
+#!/bin/sh
+
+MODE="$HOME/.local/share/darkman/mode"
+
+if [ "$(cat "$MODE")" = "dark" ]; then
+    pkill -x swaybg
+    swaybg -c 1d2021
+else
+    pkill -x swaybg
+    swaybg -c f9f5d7
+fi

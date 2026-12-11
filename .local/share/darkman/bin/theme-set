@@ -17,18 +17,11 @@ case "$THEME" in
 		;;
 esac
 
-# MODE is the light/dark variant of the theme (dark or light).
-case "$THEME" in
-	*dark) MODE=dark ;;
-	*)     MODE=light ;;
-esac
-
 SRC="$THEME_DIR/themes/$THEME"
 [ -d "$SRC" ] || { warn "theme not found: $SRC"; exit 1; }
 
 mkdir -p "$THEME_DIR" 2>/dev/null || true
-printf '%s\n' "$MODE" > "$THEME_DIR/mode"
-printf '%s\n' "$THEME" > "$THEME_DIR/theme"
+printf '%s\n' "$THEME" > "$THEME_DIR/mode"
 
 ## Helpers
 
@@ -127,19 +120,19 @@ copy_file() {
 apply_mango() {
 	mkdir -p "$HOME/.config/mango" 2>/dev/null || true
 	copy_file "$SRC/mango.conf" "$HOME/.config/mango/theme.conf"
-	printf '%s\n' "$MODE" > "$HOME/.config/mango/mode" || warn "failed writing mango mode"
+	printf '%s\n' "$THEME" > "$HOME/.config/mango/mode" || warn "failed writing mango mode"
 	return 0
 }
 
 apply_gtk() {
 	if have gsettings; then
-		if [ "$MODE" = "dark" ]; then
+		if [ "$THEME" = "dark" ]; then
 			GTK_NAME="Adwaita-dark"
 		else
 			GTK_NAME="Adwaita"
 		fi
 
-		gsettings set org.gnome.desktop.interface color-scheme "prefer-$MODE" \
+		gsettings set org.gnome.desktop.interface color-scheme "prefer-$THEME" \
 			>/dev/null 2>&1 || warn "gsettings color-scheme failed"
 
 		gsettings set org.gnome.desktop.interface gtk-theme "$GTK_NAME" \
@@ -154,7 +147,7 @@ apply_gtk() {
 apply_foot() {
 	mkdir -p "$HOME/.config/foot" 2>/dev/null || true
 
-	if ! printf 'initial-color-theme=%s\n' "$MODE" > "$HOME/.config/foot/color.ini" 2>/dev/null; then
+	if ! printf 'initial-color-theme=%s\n' "$THEME" > "$HOME/.config/foot/color.ini" 2>/dev/null; then
 		warn "failed writing ~/.config/foot/color.ini"
 	fi
 
@@ -163,7 +156,7 @@ apply_foot() {
 	# include=~/.config/foot/color.ini
 
 	if running foot; then
-		if [ "$MODE" = dark ]; then
+		if [ "$THEME" = dark ]; then
 			app_signal USR1 foot
 		else
 			app_signal USR2 foot
@@ -214,8 +207,8 @@ apply_waybar() {
 apply_nvim() {
 	mkdir -p "$HOME/.config/nvim" 2>/dev/null || true
 
-	if ! printf '%s\n' "$MODE" > "$HOME/.config/nvim/modus_state" 2>/dev/null; then
-		warn "failed writing ~/.config/nvim/modus_state"
+	if ! printf '%s\n' "$THEME" > "$HOME/.config/nvim/current_state" 2>/dev/null; then
+		warn "failed writing ~/.config/nvim/current_state"
 	fi
 
 	# WARNING:
@@ -258,14 +251,7 @@ apply_tmux() {
 }
 
 apply_zathura() {
-	if [ -f "$SRC/zathura" ] || [ -L "$SRC/zathura" ]; then
-		mkdir -p "$HOME/.config/zathura" 2>/dev/null || true
-
-		cp "$SRC/zathura" "$HOME/.config/zathura/color" 2>/dev/null ||
-			warn "failed copying zathura theme"
-	else
-		warn "missing zathura include file: $SRC/zathura"
-	fi
+	copy_file "$SRC/zathura" "$HOME/.config/zathura/color"
 
 	# If this closes zathura, zathura build may not handle USR2.
 	# In that case comment this line.
@@ -347,9 +333,10 @@ do
 	fi
 done
 
-# Reload Mango or Change env after config/theme files have been written.
+# Under MangoWM: update the GTK env, restart the portal, then reload the config
+# (after all config/theme files have been written).
 if have mmsg; then
-	export GTK_THEME="Adwaita:$MODE"
+	export GTK_THEME="Adwaita:$THEME"
 	dbus-update-activation-environment --systemd GTK_THEME
 
 	# INFO:
@@ -360,18 +347,13 @@ if have mmsg; then
 	# /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 &
 	spawn /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
 	systemctl --user restart xdg-desktop-portal-gtk.service # xdg-desktop-portal-wlr.service xdg-desktop-portal.service
-fi
 
-# Reload MangoWM if running
-if have mmsg; then
 	mmsg dispatch reload_config >/dev/null 2>&1 || true
 fi
 
 # Optional notification.
 if have notify-send; then
-	label="$THEME"
-
-	notify-send -u low "Theme Changed" "$label activated" \
+	notify-send -u low "Theme Changed" "$THEME activated" \
 		>/dev/null 2>&1 || true
 fi
 

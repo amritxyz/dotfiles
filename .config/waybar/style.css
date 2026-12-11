@@ -68,7 +68,7 @@ tooltip {
 }
 
 #workspaces button.empty label {
-	color: @fg-dim;
+	color: @fg-main;
 }
 
 #workspaces button:hover {

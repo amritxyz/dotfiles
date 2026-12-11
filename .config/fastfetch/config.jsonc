@@ -1,8 +1,8 @@
 {
     "logo": {
         "color": {
-            "1": "cyan",
-            "2": "blue"
+            "1": "yellow",
+            "2": "red"
         },
         "source": "arch_small",
         "padding": {
@@ -17,42 +17,42 @@
         {
             "type": "title",
             "color": {
-                "user": "magenta",
-                "at": "magenta",
-                "host": "magenta"
+                "user": "green",
+                "at": "black",
+                "host": "yellow"
             }
         },
         {
             "type": "os",
             "key": "os    ",
-            "keyColor": "blue"
+            "keyColor": "yellow"
         },
         {
             "type": "kernel",
             "key": "kernel",
-            "keyColor": "blue"
+            "keyColor": "yellow"
         },
         {
             "type": "host",
             "format": "{5} {1}",
             "key": "host  ",
-            "keyColor": "blue"
+            "keyColor": "yellow"
         },
         {
             "type": "packages",
             "key": "pkgs  ",
-            "keyColor": "blue"
+            "keyColor": "yellow"
         },
         {
             "type": "uptime",
             "format": "{2}h {3}m",
             "key": "uptime",
-            "keyColor": "blue"
+            "keyColor": "yellow"
         },
         {
             "type": "memory",
             "format": "{} / {}",
-            "keyColor": "blue"
+            "keyColor": "yellow"
         },
         "break"
     ]

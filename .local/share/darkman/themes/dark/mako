@@ -1,21 +1,21 @@
-background-color=#1e1e1e
-text-color=#f2f2f2
-border-color=#6f6f6f
+background-color=#282828
+text-color=#ebdbb2
+border-color=#665c54
 
 [urgency=low]
-background-color=#1a1a1a
-text-color=#9f9f9f
-border-color=#4f4f4f
+background-color=#1d2021
+text-color=#a89984
+border-color=#504945
 default-timeout=3000
 
 [urgency=normal]
-background-color=#1e1e1e
-text-color=#f2f2f2
-border-color=#88c0d0
+background-color=#282828
+text-color=#ebdbb2
+border-color=#83a598
 default-timeout=5000
 
 [urgency=critical]
-background-color=#2a1a1a
-text-color=#ffb4a9
-border-color=#ff5f59
+background-color=#3c1f1e
+text-color=#fbf1c7
+border-color=#fb4934
 default-timeout=8000

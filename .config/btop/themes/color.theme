@@ -1,53 +1,48 @@
-theme[main_bg]="#ffffff"
-theme[main_fg]="#000000"
-theme[title]="#000000"
+theme[main_bg]="#1d2021"
+theme[main_fg]="#ebdbb2"
+theme[title]="#fbf1c7"
+theme[hi_fg]="#fb4934"
+theme[selected_bg]="#504945"
+theme[selected_fg]="#fbf1c7"
+theme[inactive_fg]="#a89984"
+theme[graph_text]="#a89984"
+theme[proc_misc]="#b8bb26"
 
-theme[hi_fg]="#a60000"
+theme[cpu_box]="#665c54"
+theme[mem_box]="#665c54"
+theme[net_box]="#665c54"
+theme[proc_box]="#665c54"
+theme[div_line]="#665c54"
 
-theme[selected_bg]="#c4c4c4"
-theme[selected_fg]="#000000"
+theme[temp_start]="#b8bb26"
+theme[temp_mid]="#fabd2f"
+theme[temp_end]="#fb4934"
 
-theme[inactive_fg]="#595959"
+theme[cpu_start]="#b8bb26"
+theme[cpu_mid]="#fabd2f"
+theme[cpu_end]="#fb4934"
 
-theme[graph_text]="#595959"
-
-theme[proc_misc]="#006800"
-
-theme[cpu_box]="#9f9f9f"
-theme[mem_box]="#9f9f9f"
-theme[net_box]="#9f9f9f"
-theme[proc_box]="#9f9f9f"
-
-theme[div_line]="#9f9f9f"
-
-theme[temp_start]="#006800"
-theme[temp_mid]="#6f5500"
-theme[temp_end]="#a60000"
-
-theme[cpu_start]="#006800"
-theme[cpu_mid]="#6f5500"
-theme[cpu_end]="#a60000"
-
-theme[free_start]="#006800"
+theme[free_start]="#b8bb26"
 theme[free_mid]=""
 theme[free_end]=""
 
-theme[cached_start]="#005e8b"
+theme[cached_start]="#8ec07c"
 theme[cached_mid]=""
 theme[cached_end]=""
 
-theme[available_start]="#0031a9"
+theme[available_start]="#83a598"
 theme[available_mid]=""
 theme[available_end]=""
 
-theme[used_start]="#a60000"
+theme[used_start]="#fb4934"
 theme[used_mid]=""
 theme[used_end]=""
 
-theme[download_start]="#6f5500"
+theme[download_start]="#fabd2f"
 theme[download_mid]=""
 theme[download_end]=""
 
-theme[upload_start]="#721045"
+theme[upload_start]="#d3869b"
 theme[upload_mid]=""
 theme[upload_end]=""
+

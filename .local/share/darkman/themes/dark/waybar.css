@@ -1,23 +1,23 @@
-@define-color bg-main #000000;
-@define-color bg-alt #303536;
-@define-color bg-active #005577;
+@define-color bg-main #1d2021;
+@define-color bg-alt #3c3836;
+@define-color bg-active #83a598;
 
-@define-color fg-main #ffffff;
-@define-color fg-dim #989898;
+@define-color fg-main #ebdbb2;
+@define-color fg-dim #a89984;
 
-@define-color sel-bg #005577;
-@define-color sel-fg #ffffff;
+@define-color sel-bg #83a598;
+@define-color sel-fg #1d2021;
 
-@define-color border-main #646464;
-@define-color border-soft #434a4c;
-@define-color border-sel #770000;
+@define-color border-main #665c54;
+@define-color border-soft #504945;
+@define-color border-sel #fb4934;
 
-@define-color red #ff5f59;
-@define-color yellow #d0bc00;
-@define-color yellow-soft #d8a657;
-@define-color green #44bc44;
-@define-color blue #2fafff;
-@define-color cyan #00d3d0;
-@define-color magenta #feacd0;
+@define-color red #fb4934;
+@define-color yellow #fabd2f;
+@define-color yellow-soft #fe8019;
+@define-color green #b8bb26;
+@define-color blue #83a598;
+@define-color cyan #8ec07c;
+@define-color magenta #d3869b;
 
-@define-color accent #005577;
+@define-color accent #83a598;

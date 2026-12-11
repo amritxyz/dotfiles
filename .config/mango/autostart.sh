@@ -10,12 +10,12 @@ if [ "$MODE" = "dark" ]; then
     GTK_THEME="Adwaita:dark"
     GTK_NAME="Adwaita-dark"
     COLOR_SCHEME="prefer-dark"
-    BG="000000"
+    BG="1d2021"
 else
     GTK_THEME="Adwaita:light"
     GTK_NAME="Adwaita"
     COLOR_SCHEME="prefer-light"
-    BG="ffffff"
+    BG="f9f5d7"
 fi
 
 # GNOME / GTK settings

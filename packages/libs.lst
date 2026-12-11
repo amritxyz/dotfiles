@@ -2,3 +2,4 @@ lib32-gcc-libs
 lib32-glibc
 libxcrypt-compat
 glew
+glfw

@@ -2,5 +2,6 @@ gdb
 valgrind
 openssh
 openssl
+sshfs
 docker
 docker-compose

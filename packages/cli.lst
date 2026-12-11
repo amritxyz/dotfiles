@@ -2,6 +2,7 @@ wget
 fzf
 curl
 cmatrix
+calcurse
 fastfetch
 hugo
 unzip

@@ -140,7 +140,7 @@ map <c-s> set hidden!
 map mf push :mkfile<space>""<left>
 map md push :mkdir<space>""<left>
 
-map a $sh -c 'pkill swaybg; nohup swaybg -i "$1" >/dev/null 2>&1 &' sh "$f"
+map a $printf '#!/bin/sh\npkill swaybg\nnohup swaybg -i "%s" >/dev/null 2>&1 &\n' "$f" > "$HOME/.local/bin/setbgw" && chmod +x "$HOME/.local/bin/setbgw" && "$HOME/.local/bin/setbgw"
 
 map W $setsid -f $TERMINAL >/dev/null 2>&1
 map U $printf "%s" "$fx" | xclip -selection clipboard

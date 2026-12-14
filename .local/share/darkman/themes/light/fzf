@@ -1,1 +1,1 @@
---color=light --color=fg:#3c3836,bg:#f9f5d7,hl:#076678 --color=fg+:#3c3836,bg+:#ebdbb2,hl+:#076678 --color=info:#b57614,prompt:#b57614,pointer:#9d0006 --color=marker:#9d0006,spinner:#427b58,header:#076678
+--color=light --color=fg:#654735,bg:#f9f5d7,hl:#45707a --color=fg+:#654735,bg+:#f2e5bc,hl+:#45707a --color=info:#b47109,prompt:#b47109,pointer:#c14a4a --color=marker:#c14a4a,spinner:#4c7a5d,header:#45707a

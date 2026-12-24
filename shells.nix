@@ -1,4 +1,4 @@
-# nix develop ~/.local/git-repos/nixos#c   (or #mingw, #wasi)
+# nix develop ~/.local/git-repos/dotfiles#c   (or #mingw, #wasi)
 { pkgs }:
 {
   c = pkgs.mkShell {

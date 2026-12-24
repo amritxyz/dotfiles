@@ -1,7 +1,7 @@
 { config, pkgs, ... }:
 let
   jdbc = "${pkgs.mysql_jdbc}/share/java/mysql-connector-j.jar";
-  repo = "${config.home.homeDirectory}/.local/git-repos/nixos";
+  repo = "${config.home.homeDirectory}/.local/git-repos/dotfiles";
 in
 {
   programs.bash = {

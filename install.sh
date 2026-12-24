@@ -45,7 +45,7 @@ done
 # keep the config (with this machine's hardware.nix) on the new system
 dest=/mnt/home/void/.local/git-repos
 mkdir -p "$dest"
-cp -rT . "$dest/nixos"
+cp -rT . "$dest/dotfiles"
 nixos-enter --root /mnt -c "chown -R void:users /home/void/.local"
 
-echo "Done. Reboot, log in, then run: bash ~/.local/git-repos/nixos/post-install.sh"
+echo "Done. Reboot, log in, then run: bash ~/.local/git-repos/dotfiles/post-install.sh"

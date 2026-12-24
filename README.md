@@ -13,15 +13,15 @@ Boot the NixOS 26.11 ISO (UEFI), connect to the network with `nmtui`, then:
 
 ```bash
 nix-shell -p git
-git clone https://github.com/amritxyz/nixos.git
-cd nixos
+git clone https://github.com/amritxyz/dotfiles.git
+cd dotfiles
 sudo bash install.sh
 ```
 
 Reboot, log in on tty1 (Mango starts), then run once per user:
 
 ```bash
-bash /home/void/.local/git-repos/nixos/post-install.sh
+bash /home/void/.local/git-repos/dotfiles/post-install.sh
 ```
 
 The `work` user can't read void's home, so clone the repo or copy the script for them.
@@ -55,6 +55,6 @@ You can see the included packages *[here](home/packages.nix)* (apps) and *[here]
 | Keep changes; apply packages, services, users, system | `nrs` |
 | Update all versions | `nix flake update`, then `nrs` |
 | Update only the newest apps | `nix flake update nixpkgs-unstable`, then `nrs` |
-| C / SDL / raylib shell (also `#mingw`, `#wasi`) | `nix develop ~/.local/git-repos/nixos#c` |
+| C / SDL / raylib shell (also `#mingw`, `#wasi`) | `nix develop ~/.local/git-repos/dotfiles#c` |
 
 Commit `flake.lock` and `hosts/nyx/hardware.nix`. To roll back, pick an older generation from the boot menu.

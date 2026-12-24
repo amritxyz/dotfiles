@@ -1,0 +1,49 @@
+# generated from the Arch dotfiles; edit this file, then rebuild
+{ pkgs, ... }:
+{
+  xdg.configFile."zathura/zathurarc".text = ''
+    # zathurarc
+    include color
+
+    map u scroll half-up
+    map d scroll half-down
+    map D toggle_page_mode
+    map r reload
+    map R rotate
+    map K zoom in
+    map J zoom out
+    map h scroll left
+    map l scroll right
+    map j scroll down
+    map k scroll up
+    map i recolor
+    map p print
+    map g goto top
+    map a adjust_window best-fit
+    map B toggle_statusbar
+    map M toggle_page_mode
+    map C toggle_inputbar
+    map [fullscreen] u scroll half-up
+    map [fullscreen] d scroll half-down
+    map [fullscreen] D toggle_page_mode
+    map [fullscreen] r reload
+    map [fullscreen] R rotate
+    map [fullscreen] K zoom in
+    map [fullscreen] J zoom out
+    map [fullscreen] i recolor
+    map [fullscreen] p print
+    map [fullscreen] g goto top
+    map [fullscreen] a adjust_window best-fit
+    map [fullscreen] B toggle_statusbar
+
+    # set sandbox none
+    set font "cozette 10"
+    set statusbar-h-padding 0
+    set statusbar-v-padding 0
+    set page-padding 1
+    set selection-clipboard clipboard
+    set guioptions none
+    set statusbar-home-tilde true
+    set zoom-step 5
+  '';
+}

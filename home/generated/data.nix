@@ -1,0 +1,114 @@
+# generated from the Arch dotfiles; edit this file, then rebuild
+{ pkgs, ... }:
+{
+  xdg.dataFile."snippets".text = ''
+    https://codeberg.org/
+    https://github.com/
+    https://gitlab.com/
+    https://youtube.com/
+    https://tailscale.com/
+    https://chatgpt.com/
+    https://chat.qwen.ai/
+    https://fmhy.net/
+    https://mangakatana.com/
+    https://njal.la/ domains
+    https://www.upwork.com/
+    https://stackoverflow.com/
+    https://sourcegraph.com/search/
+    https://jcs.org/
+    https://lukesmith.xyz/
+    https://thorstenball.com/
+    https://suckless.org/
+    https://duckduckgo.com/
+    https://icon-sets.iconify.design/
+    https://roadmap.sh/
+    https://cpu.land/
+    https://codeberg.org/amrit
+    https://amritxyz.github.io/
+    https://www.youtube.com/@noob2dev966/videos noobtodev/openbsd
+    https://www.youtube.com/@MoreReneRebe/videos codetherapy
+    https://www.youtube.com/@LukeSmithxyz/videos lukesmith
+    https://www.youtube.com/@MentalOutlaw/videos mentaloutlaw
+    https://www.youtube.com/@brycevandegrift/videos bryce
+    https://www.youtube.com/@absoluteterrydavis/videos terrydavid
+    https://www.youtube.com/@letsgetrusty/videos rustyy
+    https://www.youtube.com/@TsodingDaily/videos tsodingdaily
+    https://www.youtube.com/@tokyospliff/videos tokyospliff
+    https://www.youtube.com/@BreadOnPenguins/videos breadonpenguins
+    https://www.youtube.com/@ponimecritics/videos anime
+    https://www.youtube.com/@animebench/videos anime
+    https://www.youtube.com/watch?v=FknTw9bJsXM go_lang_prime
+    https://www.youtube.com/watch?v=un6ZyFkqFKo go_lang_long
+    https://www.openmymind.net/learning_zig/language_overview_1/ learn_zig
+    https://pedropark99.github.io/zig-book/Chapters/01-zig-weird.html learn_zig
+    https://www.youtube.com/watch?v=PaPN51Mm5qQ c_lang-dr_chuck
+    https://www.youtube.com/watch?v=LfaMVlDaQ24 c_lang
+    https://www.it.uc3m.es/pbasanta/asng/course_notes/ctut.pdf c_pdf
+    https://www.youtube.com/watch?v=BpPEoZW5IiY coding_rust
+    https://www.youtube.com/watch?v=un6ZyFkqFKo coding_go
+    https://www.youtube.com/watch?v=_uQrJ0TkZlc coding_py
+    https://www.youtube.com/watch?v=C1pjPv3WJyo wtf_cpp
+    https://www.youtube.com/playlist?list=PLbET-7keUM8qdq16cDrx-dw2SVXBLH4hk openbsd-talks-interviews
+    https://www.youtube.com/playlist?list=PL7CZ_Xc0qgmJFqNWEt4LIhAPTlT0sCW4C advance_C_Playlist
+    https://www.youtube.com/playlist?list=PL3GWPKM6L17H0RyU2o7p9gCnepjSTaHia low-level-playlist
+    https://www.youtube.com/playlist?list=PLhQjrBD2T381WAHyx1pq-sBfykqMBI7V4 cs50_playlist
+    https://www.youtube.com/playlist?list=PLai5B987bZ9CoVR-QEIN9foz4QCJ0H2Y8 rust_playlist
+    https://www.youtube.com/playlist?list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN live_overflow
+    https://www.youtube.com/watch?v=fkIvmfqX-t0 explains
+    https://www.youtube.com/watch?v=HAnw168huqA communication
+    https://fullstackopen.com/en/ fullstack_open
+    https://www.theodinproject.com/paths the_odin_project
+    https://www.gnu.org/software/libc/manual/html_node/
+    https://www.gnu.org/software/gnu-c-manual/gnu-c-manual.html
+    https://ui.shadcn.com/
+    https://astryx.atmeta.com/
+    https://leon_plickat.srht.site/writing/river-setup-guide/article.html# river_setup_guide
+    https://mozilla.github.io/webrtc-landing/gum_test.html test_screenshare_camera
+    https://unibytes.xyz/ solutions_exam
+    https://typst.app/docs/tutorial/advanced-styling/ typst
+    https://codeberg.org/amrit/dotfiles
+    https://codeberg.org/amritxyz/hyprdots
+    https://codeberg.org/amritxyz/archrice
+    https://codeberg.org/amritxyz/arch-dwm
+    https://codeberg.org/amritxyz/nsxiv
+    https://codeberg.org/amrit/nvim
+    https://codeberg.org/amritxyz/dev
+    https://github.com/amritxyz/book-code
+    https://codeberg.org/amritxyz/tars/media/branch/main/books.tar
+    https://codeberg.org/amritxyz/tars/media/branch/main/music.tar
+    https://codeberg.org/amrit/raw-site
+    https://codeberg.org/amrit/website
+    about:profiles
+    127.0.0.1
+  '';
+  xdg.dataFile."key".text = ''
+
+  '';
+  xdg.dataFile."output.md".text = ''
+    # Right Monitor
+    profile {
+    	output HDMI-A-1 enable position 1366,0
+    	output HDMI-A-1 position 1366,0 mode 3840x2160
+    }
+
+    # Helpful
+    profile {
+    	output HDMI-A-1 enable position 0,0 transform 90
+    	output DVI-D-1 enable position 1080,420
+    	output DVI-D-1 enable position 1366,0
+    }
+
+    # FHD Displays
+    profile {
+    	output eDP-1 position 0,0 mode 1920x1080
+    	output HDMI-A-1 position 1920,0 mode 1920x1080
+    	output HDMI-A-1 position 1920,0 mode 3840x2160
+    }
+
+    # Small Hack
+    wf-recorder -o eDP-1 - | mpv -
+     
+    # Using a Graphical Tool for Mirroring #
+    sudo pacman -S wayvnc
+  '';
+}

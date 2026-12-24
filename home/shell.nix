@@ -166,8 +166,6 @@ in
     export BROWSER="firefox"
 
     # Environment variables
-    export PATH="$PATH:$HOME/.local/bin"
-    export PATH="$PATH:$HOME/.local/bin/statusbar"
     export XDG_CONFIG_HOME="$HOME/.config"
     export XDG_CACHE_HOME="$HOME/.cache"
     export XDG_DATA_HOME="$HOME/.local/share"
@@ -218,7 +216,6 @@ in
     # Android tools
     export ANDROID_HOME="$XDG_DATA_HOME/android/sdk"
     export ANDROID_USER_HOME="$XDG_DATA_HOME/android"
-    export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
 
     # For work
     export CLAUDE_CONFIG_DIR="$XDG_CONFIG_HOME/claude"
@@ -228,6 +225,11 @@ in
     THEME_MODE=$(cat ~/.config/mango/mode 2>/dev/null || cat ~/.local/share/darkman/mode 2>/dev/null || echo "light")
     export GTK_THEME="Adwaita:$THEME_MODE"
 
+    # Paths
+    export PATH="$PATH:$HOME/.local/bin"
+    export PATH="$PATH:$HOME/.local/bin/statusbar"
+    export PATH="$GOPATH/bin:$PATH"
+    export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
 
     # start the compositor on the first console
     [[ -z $WAYLAND_DISPLAY && "$(tty)" == /dev/tty1 ]] && exec mango >/dev/null 2>&1

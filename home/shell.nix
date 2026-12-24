@@ -130,14 +130,6 @@ in
     export PATH="$PATH:$HOME/.local/share/npm/bin/"
     # alias lf='~/.local/bin/lfub'
 
-    # Camera
-
-    # Mirror
-
-    # Git aliases
-
-
-
     man() {
         LESS_TERMCAP_mb=$'\e[1;32m' \
         LESS_TERMCAP_md=$'\e[1;32m' \
@@ -187,6 +179,7 @@ in
     export BUN_INSTALL="$XDG_DATA_HOME"/bun
     export WGETRC="$XDG_CONFIG_HOME/wget/wgetrc"
     export CARGO_HOME="$XDG_DATA_HOME/cargo"
+    export DBUS_SESSION_BUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/bus"
     export RUSTUP_HOME="$XDG_DATA_HOME"/rustup
     export GOPATH="$XDG_DATA_HOME/go"
     export GOMODCACHE="$XDG_CACHE_HOME/go/mod"
@@ -210,6 +203,7 @@ in
     export PYENV_ROOT="$XDG_DATA_HOME/pyenv"
     export NODE_REPL_HISTORY="$XDG_DATA_HOME/node_repl_history"
     export NPM_CONFIG_USERCONFIG="$XDG_CONFIG_HOME/npm/npmrc"
+    export NPM_CONFIG_CACHE="$XDG_CACHE_HOME/npm"
     export JDK_JAVA_OPTIONS="-Djava.util.prefs.userRoot='$XDG_CONFIG_HOME/java' -Dsun.java2d.opengl=true \
         -Dawt.useSystemAAFontSettings=on -Dswing.defaultlaf=com.sun.java.swing.plaf.gtk.GTKLookAndFeel \
         -Dswing.aatext=true"
@@ -222,8 +216,13 @@ in
     export SQLITE_HISTORY="$XDG_DATA_HOME/sqlite_history"
 
     # Android tools
-    export ANDROID_HOME="$HOME/Android/Sdk"
+    export ANDROID_HOME="$XDG_DATA_HOME/android/sdk"
+    export ANDROID_USER_HOME="$XDG_DATA_HOME/android"
     export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
+
+    # For work
+    export CLAUDE_CONFIG_DIR="$XDG_CONFIG_HOME/claude"
+    export GEMINI_CLI_HOME="$XDG_CONFIG_HOME/gemini"
 
     # Sync GTK_THEME with current mode before session start
     THEME_MODE=$(cat ~/.config/mango/mode 2>/dev/null || cat ~/.local/share/darkman/mode 2>/dev/null || echo "light")

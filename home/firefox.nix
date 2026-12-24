@@ -1,4 +1,5 @@
-{ userjs, ... }:
+{ config, pkgs, userjs, ... }:
+
 let
   addon = slug: {
     installation_mode = "force_installed";
@@ -9,11 +10,14 @@ in
 {
   programs.firefox = {
     enable = true;
+    configPath = "${config.xdg.configHome}/mozilla/firefox";
+    package = pkgs.firefox;
 
     policies.ExtensionSettings = {
       "uBlock0@raymondhill.net" = addon "ublock-origin";
       "addon@darkreader.org" = addon "darkreader";
       "{446900e4-71c2-419f-a6a7-df9c091e268b}" = addon "bitwarden-password-manager";
+      "tridactyl.vim@cmcaine.co.uk" = addon "tridactyl-vim";
     };
 
     profiles.default = {

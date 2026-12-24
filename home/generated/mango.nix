@@ -125,9 +125,9 @@
     bindn=ALT+CTRL,Return,spawn,footclient
     bindn=SUPER,w,spawn,firefox
     bindn=SUPER+SHIFT,w,spawn,firefox --private-window
-    bindn=SUPER,d,spawn_shell,pkill -x fuzzel || ~/.local/bin/fuzzel.sh
-    bindn=ALT,space,spawn_shell,pkill -x fuzzel || ~/.local/bin/fuzzel.sh
-    bindn=ALT,d,spawn_shell,pkill -x fuzzel || ~/.local/bin/fuzzel.sh
+    bindn=SUPER,d,spawn_shell,pkill fuzzel || ~/.local/bin/fuzzel.sh
+    bindn=ALT,space,spawn_shell,pkill fuzzel || ~/.local/bin/fuzzel.sh
+    bindn=ALT,d,spawn_shell,pkill fuzzel || ~/.local/bin/fuzzel.sh
     bindn=SUPER+CTRL,t,spawn,qbittorrent
     bindn=SUPER+SHIFT,b,spawn,bleachbit
     bindn=SUPER,i,spawn,footclient -e lf
@@ -155,10 +155,10 @@
     bindn=SUPER+SHIFT,f,togglefakefullscreen
     bindn=SUPER,space,zoom
     bindn=ALT,s,toggleglobal
-    bindn=SUPER,o,spawn_shell,pkill -x fuzzel || ~/.local/bin/snippet.sh
-    bindn=SUPER+SHIFT,o,spawn_shell,pkill -x fuzzel || ~/.local/bin/pass-type
-    bindn=SUPER,n,spawn_shell,pkill -x fuzzel || ~/.local/bin/notes.sh
-    bindn=SUPER,e,spawn_shell,pkill -x fuzzel || ~/.local/bin/emoji.sh
+    bindn=SUPER,o,spawn_shell,pkill fuzzel || ~/.local/bin/snippet.sh
+    bindn=SUPER+SHIFT,o,spawn_shell,pkill fuzzel || ~/.local/bin/pass-type
+    bindn=SUPER,n,spawn_shell,pkill fuzzel || ~/.local/bin/notes.sh
+    bindn=SUPER,e,spawn_shell,pkill fuzzel || ~/.local/bin/emoji.sh
 
     # Focus & Stack
     bindn=SUPER,j,focusstack,next
@@ -255,17 +255,17 @@
     bindn=SUPER+SHIFT,l,tagmon,right
 
     # System, Utilities, Screenshots
-    bindn=SUPER+SHIFT,q,spawn_shell,pkill -x fuzzel || ~/.local/bin/syslock
-    bindn=SUPER,b,spawn_shell,pkill -x waybar || waybar
-    bindn=SUPER+SHIFT,u,spawn_shell,pkill -x swaybg || swaybg
-    bindn=ALT+SHIFT,b,spawn_shell,pkill -x fuzzel || ~/.local/bin/blue.sh
-    bindn=SUPER,BackSpace,spawn_shell,pkill -x fuzzel || ~/.local/bin/switch-theme.sh
+    bindn=SUPER+SHIFT,q,spawn_shell,pkill fuzzel || ~/.local/bin/syslock
+    bindn=SUPER,b,spawn_shell,pkill waybar || waybar
+    bindn=SUPER+SHIFT,u,spawn_shell,pkill swaybg || swaybg
+    bindn=ALT+SHIFT,b,spawn_shell,pkill fuzzel || ~/.local/bin/blue.sh
+    bindn=SUPER,BackSpace,spawn_shell,pkill fuzzel || ~/.local/bin/switch-theme.sh
     bindn=SUPER+SHIFT,BackSpace,spawn,~/.local/bin/rm_ani.sh
     # bindn=SUPER,BackSpace,spawn,~/.local/bin/rec
-    bindn=SUPER,c,spawn_shell,pkill -x slurp || ~/.local/bin/color_picker.sh
-    bindn=SUPER+SHIFT,s,spawn_shell,pkill -x slurp || ~/.local/bin/grim.sh
-    bindn=SUPER,x,spawn_shell,pkill -x slurp || ~/.local/bin/tmp_preview_grim.sh
-    bindn=SUPER+SHIFT,x,spawn_shell,pkill -x slurp || ~/.local/bin/tmp_grim.sh
+    bindn=SUPER,c,spawn_shell,pkill slurp || ~/.local/bin/color_picker.sh
+    bindn=SUPER+SHIFT,s,spawn_shell,pkill slurp || ~/.local/bin/grim.sh
+    bindn=SUPER,x,spawn_shell,pkill slurp || ~/.local/bin/tmp_preview_grim.sh
+    bindn=SUPER+SHIFT,x,spawn_shell,pkill slurp || ~/.local/bin/tmp_grim.sh
     bindn=SUPER,F11,spawn_shell,mpv --untimed --no-cache --no-osc --no-input-default-bindings --profile=low-latency --input-conf=/dev/null --title=webcam $(ls /dev/video* 2>/dev/null | tail -n 1)
 
     # Audio & Brightness Controls

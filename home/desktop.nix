@@ -51,6 +51,7 @@
     pictures = "${config.home.homeDirectory}/.local/img";
     publicShare = "${config.home.homeDirectory}/.local/pub";
     videos = "${config.home.homeDirectory}/.local/vids";
+    projects = "${config.home.homeDirectory}/.local/dev";
   };
   xdg.configFile."fontconfig/conf.d/99-user.conf".text = ''
     <?xml version="1.0"?>

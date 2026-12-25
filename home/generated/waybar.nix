@@ -85,9 +85,10 @@
     	},
 
     	"temperature": {
-    		"format": "{temperatureC}°c",
+    		"hwmon-path-abs": "/sys/devices/platform/coretemp.0/hwmon",
+    		"input-filename": "temp1_input",
+    		"format": "{temperatureC}°C",
     		"interval": 5,
-    		"hwmon-path": "/sys/class/hwmon/hwmon5/temp1_input",
     		"critical-threshold": 80,
     		"tooltip": false
     	},

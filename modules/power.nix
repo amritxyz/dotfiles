@@ -26,8 +26,9 @@
     WIFI_PWR_ON_BAT = "off";
     START_CHARGE_THRESH_BAT0 = 80;
     STOP_CHARGE_THRESH_BAT0 = 1;
-    USB_AUTOSUSPEND = 0;
-    RUNTIME_PM_ON_AC = "off";
+    USB_AUTOSUSPEND = 1;
+    USB_EXCLUDE_PRINTER = 0;
+    RUNTIME_PM_ON_AC = "on";
     RUNTIME_PM_ON_BAT = "auto";
     PCIE_ASPM_ON_AC = "performance";
     PCIE_ASPM_ON_BAT = "powersave";

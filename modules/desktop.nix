@@ -16,6 +16,7 @@ in
   security.rtkit.enable = true;
   security.pam.services.waylock = { };
 
+  services.printing.enable = false;
   services.pipewire = {
     enable = true;
     alsa.enable = true;

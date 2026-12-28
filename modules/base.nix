@@ -1,11 +1,25 @@
 { pkgs, lib, config, ... }:
 {
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.systemd-boot.configurationLimit = 10;
-  boot.loader.efi.canTouchEfiVariables = true;
+  boot.loader = {
+    systemd-boot = {
+      enable = true;
+      configurationLimit = 3;
+      consoleMode = "0";
+    };
+    efi.canTouchEfiVariables = true;
+  };
+
   boot.kernelPackages = pkgs.linuxPackages_latest;
-  zramSwap.enable = true;
-  boot.kernel.sysctl = { "vm.swappiness" = 180; "vm.page-cluster" = 0; }; # suits zram
+  zramSwap = {
+    enable = true;
+    algorithm = "zstd";
+    memoryPercent = 25;
+  };
+  boot.kernel.sysctl = {
+    "vm.swappiness" = 180;
+    "vm.page-cluster" = 0;
+  };
+  services.fstrim.enable = true;
 
   networking.networkmanager.enable = true;
   networking.networkmanager.wifi.powersave = false;
@@ -20,10 +34,11 @@
   nix.settings = {
     experimental-features = [ "nix-command" "flakes" ];
     auto-optimise-store = true;
+    max-jobs = "auto";
+    cores = 0;
   };
-  # rebuilds yield to your apps
-  nix.daemonCPUSchedPolicy = "idle";
-  nix.daemonIOSchedClass = "idle";
+  nix.daemonCPUSchedPolicy = "batch";
+  nix.daemonIOSchedClass = "best-effort";
   nix.gc = {
     automatic = true;
     dates = "weekly";

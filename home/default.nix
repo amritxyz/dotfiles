@@ -3,6 +3,7 @@
 {
   imports = [
     # this dir
+    ./cursor.nix
     ./shell.nix
     ./git.nix
     ./gtk.nix

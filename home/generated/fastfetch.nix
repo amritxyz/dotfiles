@@ -3,62 +3,75 @@
 {
   xdg.configFile."fastfetch/config.jsonc".text = ''
     {
-        "logo": {
-            "color": {
-                "1": "yellow",
-                "2": "red"
+        "display": {
+            "size": {
+                "maxPrefix": "MB",
+                "ndigits": 0,
+                "spaceBeforeUnit": "never"
             },
-            "source": "arch_small",
-            "padding": {
-                "top": 1
+            "freq": {
+                "ndigits": 3,
+                "spaceBeforeUnit": "never"
             }
         },
-        "display": {
-            "separator": "  "
-        },
         "modules": [
-            "break",
+            "title",
+            "separator",
+            "os",
+            "host",
             {
-                "type": "title",
-                "color": {
-                    "user": "green",
-                    "at": "black",
-                    "host": "yellow"
+                "type": "board",
+                "key": "Host",
+                "condition": {
+                    "succeeded": false
                 }
             },
             {
-                "type": "os",
-                "key": "os    ",
-                "keyColor": "yellow"
-            },
-            {
                 "type": "kernel",
-                "key": "kernel",
-                "keyColor": "yellow"
+                "format": "{release}"
             },
-            {
-                "type": "host",
-                "format": "{5} {1}",
-                "key": "host  ",
-                "keyColor": "yellow"
-            },
+            "uptime",
             {
                 "type": "packages",
-                "key": "pkgs  ",
-                "keyColor": "yellow"
+                "combined": true
+            },
+            "shell",
+            {
+                "type": "display",
+                "compactType": "original",
+                "key": "Resolution"
             },
             {
-                "type": "uptime",
-                "format": "{2}h {3}m",
-                "key": "uptime",
-                "keyColor": "yellow"
+                "type": "de",
+                "key": "DE"
+            },
+            {
+                "type": "wm",
+                "key": "WM"
+            },
+            "wmtheme",
+            "theme",
+            "icons",
+            "terminal",
+            {
+                "type": "terminalfont",
+                "format": "{/name}{-}{/}{name}{?size} {size}{?}"
+            },
+            {
+                "type": "cpu",
+                "showPeCoreCount": false
+            },
+            {
+                "type": "gpu",
+                "key": "GPU",
+                "format": "{name}"
             },
             {
                 "type": "memory",
-                "format": "{} / {}",
-                "keyColor": "yellow"
+                "format": "{used} / {total}"
             },
-            "break"
+            "break",
+            "colors"
         ]
     }
   '';

@@ -25,6 +25,7 @@
     https://cpu.land/
     https://codeberg.org/amrit
     https://amritxyz.github.io/
+    https://support.tunatechnology.com/app/task/view/list?project=PROJ-0241
     https://www.youtube.com/@noob2dev966/videos noobtodev/openbsd
     https://www.youtube.com/@MoreReneRebe/videos codetherapy
     https://www.youtube.com/@LukeSmithxyz/videos lukesmith

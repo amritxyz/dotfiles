@@ -25,5 +25,11 @@ in
       isDefault = true;
       extraConfig = builtins.readFile "${userjs}/fast.js";
     };
+
+    profiles.defult-1 = {
+      id = 1;
+      isDefault = false;
+      extraConfig = builtins.readFile "${userjs}/fast.js";
+    };
   };
 }

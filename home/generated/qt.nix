@@ -1,4 +1,3 @@
-# generated from the Arch dotfiles; edit this file, then rebuild
 { pkgs, ... }:
 {
   xdg.configFile."qt5ct/qt5ct.conf".text = ''

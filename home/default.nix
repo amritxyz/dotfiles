@@ -31,6 +31,7 @@
     ./generated/tmux.nix
     ./generated/waybar.nix
     ./generated/zathura.nix
+    ./generated/nixpkgs.nix
   ];
 
   home.file.".local/bin" = {

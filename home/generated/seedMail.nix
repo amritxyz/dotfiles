@@ -1,4 +1,3 @@
-# Writable copies (the app or a script rewrites these).
 { config, lib, pkgs, ... }:
 let
   files = {

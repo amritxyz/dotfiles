@@ -6,5 +6,6 @@
     ./generated/data.nix
     ./generated/newsboat.nix
     ./generated/seedMail.nix
+    ./generated/nixpkgs.nix
   ];
 }

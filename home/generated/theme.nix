@@ -2,50 +2,50 @@
 { pkgs, ... }:
 {
   xdg.dataFile."darkman/themes/dark/bg-hex".text = ''
-    1d2021
+    282828
   '';
   xdg.dataFile."darkman/themes/dark/btop.theme".text = ''
-    theme[main_bg]="#1d2021"
-    theme[main_fg]="#d4be98"
-    theme[title]="#ddc7a1"
-    theme[hi_fg]="#ea6962"
-    theme[selected_bg]="#3c3836"
-    theme[selected_fg]="#ddc7a1"
+    theme[main_bg]="#282828"
+    theme[main_fg]="#ebdbb2"
+    theme[title]="#ebdbb2"
+    theme[hi_fg]="#fb4934"
+    theme[selected_bg]="#45403d"
+    theme[selected_fg]="#ebdbb2"
     theme[inactive_fg]="#a89984"
     theme[graph_text]="#a89984"
-    theme[proc_misc]="#a9b665"
+    theme[proc_misc]="#b8bb26"
 
-    theme[cpu_box]="#504945"
-    theme[mem_box]="#504945"
-    theme[net_box]="#504945"
-    theme[proc_box]="#504945"
-    theme[div_line]="#504945"
+    theme[cpu_box]="#5a524c"
+    theme[mem_box]="#5a524c"
+    theme[net_box]="#5a524c"
+    theme[proc_box]="#5a524c"
+    theme[div_line]="#5a524c"
 
-    theme[temp_start]="#a9b665"
-    theme[temp_mid]="#d8a657"
-    theme[temp_end]="#ea6962"
+    theme[temp_start]="#b8bb26"
+    theme[temp_mid]="#fabd2f"
+    theme[temp_end]="#fb4934"
 
-    theme[cpu_start]="#a9b665"
-    theme[cpu_mid]="#d8a657"
-    theme[cpu_end]="#ea6962"
+    theme[cpu_start]="#b8bb26"
+    theme[cpu_mid]="#fabd2f"
+    theme[cpu_end]="#fb4934"
 
-    theme[free_start]="#a9b665"
+    theme[free_start]="#b8bb26"
     theme[free_mid]=""
     theme[free_end]=""
 
-    theme[cached_start]="#89b482"
+    theme[cached_start]="#8ec07c"
     theme[cached_mid]=""
     theme[cached_end]=""
 
-    theme[available_start]="#7daea3"
+    theme[available_start]="#83a598"
     theme[available_mid]=""
     theme[available_end]=""
 
-    theme[used_start]="#ea6962"
+    theme[used_start]="#fb4934"
     theme[used_mid]=""
     theme[used_end]=""
 
-    theme[download_start]="#d8a657"
+    theme[download_start]="#fabd2f"
     theme[download_mid]=""
     theme[download_end]=""
 
@@ -59,20 +59,20 @@
     set color_win_bg=default
 
     set color_cmdline_bg=default
-    set color_cmdline_fg=180
+    set color_cmdline_fg=223
     set color_error=167
-    set color_info=179
-    set color_separator=59
+    set color_info=214
+    set color_separator=239
 
-    set color_statusline_bg=235
-    set color_statusline_fg=180
+    set color_statusline_bg=236
+    set color_statusline_fg=223
     set color_statusline_progress_bg=237
     set color_statusline_progress_fg=108
 
-    set color_titleline_bg=235
+    set color_titleline_bg=236
     set color_titleline_fg=108
 
-    set color_win_title_bg=235
+    set color_win_title_bg=236
     set color_win_title_fg=108
 
     set color_win_cur=108
@@ -81,31 +81,31 @@
     set color_win_cur_sel_fg=108
 
     set color_win_inactive_cur_sel_bg=default
-    set color_win_inactive_cur_sel_fg=244
+    set color_win_inactive_cur_sel_fg=245
 
     set color_win_sel_bg=237
-    set color_win_sel_fg=180
+    set color_win_sel_fg=223
 
     set color_win_inactive_sel_bg=default
-    set color_win_inactive_sel_fg=244
+    set color_win_inactive_sel_fg=245
 
     set color_win_dir=108
   '';
   xdg.dataFile."darkman/themes/dark/fuzzel.ini".text = ''
     [colors]
-    background=1d2021cc
-    text=d4be98ff
+    background=282828cc
+    text=ebdbb2ff
     placeholder=928374ff
-    input=d4be98ff
-    match=d8a657ff
-    selection=3c3836ff
-    selection-text=ddc7a1ff
-    selection-match=7daea3ff
+    input=ebdbb2ff
+    match=fabd2fff
+    selection=45403dff
+    selection-text=ebdbb2ff
+    selection-match=83a598ff
     counter=a89984ff
-    border=d8a657ff
+    border=fabd2fff
   '';
   xdg.dataFile."darkman/themes/dark/fzf".text = ''
-    --color=dark --color=fg:#a89984,bg:#1d2021,hl:#7daea3 --color=fg+:#d4be98,bg+:#32302f,hl+:#7daea3 --color=info:#d8a657,prompt:#d8a657,pointer:#89b482 --color=marker:#ea6962,spinner:#89b482,header:#7daea3
+    --color=dark --color=fg:#a89984,bg:#282828,hl:#83a598 --color=fg+:#ebdbb2,bg+:#3c3836,hl+:#83a598 --color=info:#fabd2f,prompt:#fabd2f,pointer:#8ec07c --color=marker:#fb4934,spinner:#8ec07c,header:#83a598
   '';
   xdg.dataFile."darkman/themes/dark/gtk.ini".text = ''
     [Settings]
@@ -115,7 +115,7 @@
   '';
   xdg.dataFile."darkman/themes/dark/imv".text = ''
     [options]
-    background = #1d2021
+    background = #282828
     overlay = false
     overlay_font = monospace:14
 
@@ -131,40 +131,40 @@
     <y> = exec wl-copy < "$imv_current_file"
   '';
   xdg.dataFile."darkman/themes/dark/mako".text = ''
-    background-color=#282828
-    text-color=#d4be98
-    border-color=#504945
+    background-color=#32302f
+    text-color=#ebdbb2
+    border-color=#5a524c
 
     [urgency=low]
-    background-color=#1d2021
+    background-color=#282828
     text-color=#a89984
-    border-color=#3c3836
+    border-color=#45403d
     default-timeout=3000
 
     [urgency=normal]
-    background-color=#282828
-    text-color=#d4be98
-    border-color=#7daea3
+    background-color=#32302f
+    text-color=#ebdbb2
+    border-color=#83a598
     default-timeout=5000
 
     [urgency=critical]
-    background-color=#3c1f1e
-    text-color=#ddc7a1
-    border-color=#ea6962
+    background-color=#402120
+    text-color=#ebdbb2
+    border-color=#fb4934
     default-timeout=8000
   '';
   xdg.dataFile."darkman/themes/dark/mango.conf".text = ''
-    # MangoWM Theme - Dark (Gruvbox)
-    root_color=0x1d2021ff
-    border_color=0x504945ff
-    focus_color=0xd8a657ff
-    drop_color=0xa9b66555
-    split_color=0xe78a4eff
-    maximized_screen_color=0x89b482ff
-    urgent_color=0xea6962ff
-    scratchpad_color=0x7daea3ff
+    # MangoWM Theme - Dark (Gruvbox original, medium)
+    root_color=0x282828ff
+    border_color=0x5a524cff
+    focus_color=0xfabd2fff
+    drop_color=0xb8bb2655
+    split_color=0xfe8019ff
+    maximized_screen_color=0x8ec07cff
+    urgent_color=0xfb4934ff
+    scratchpad_color=0x83a598ff
     global_color=0xd3869bff
-    overlay_color=0x89b482ff
+    overlay_color=0x8ec07cff
 
     dim_enable=1
     dim_focused_color=0x00000000
@@ -174,94 +174,94 @@
   '';
   xdg.dataFile."darkman/themes/dark/qt5ct.conf".text = ''
     [ColorScheme]
-    active_colors=#d4be98, #32302f, #504945, #3c3836, #1d2021, #282828, #d4be98, #ddc7a1, #d4be98, #282828, #1d2021, #1d2021, #7daea3, #1d2021, #7daea3, #d3869b, #32302f, #32302f, #d4be98, #928374
-    disabled_colors=#d4be98, #32302f, #504945, #3c3836, #1d2021, #282828, #d4be98, #ddc7a1, #d4be98, #282828, #1d2021, #1d2021, #7daea3, #1d2021, #7daea3, #d3869b, #32302f, #32302f, #d4be98, #928374
-    inactive_colors=#d4be98, #32302f, #504945, #3c3836, #1d2021, #282828, #d4be98, #ddc7a1, #d4be98, #282828, #1d2021, #1d2021, #7daea3, #1d2021, #7daea3, #d3869b, #32302f, #32302f, #d4be98, #928374
+    active_colors=#ebdbb2, #3c3836, #5a524c, #45403d, #282828, #32302f, #ebdbb2, #ebdbb2, #ebdbb2, #32302f, #282828, #282828, #83a598, #282828, #83a598, #d3869b, #3c3836, #3c3836, #ebdbb2, #928374
+    disabled_colors=#ebdbb2, #3c3836, #5a524c, #45403d, #282828, #32302f, #ebdbb2, #ebdbb2, #ebdbb2, #32302f, #282828, #282828, #83a598, #282828, #83a598, #d3869b, #3c3836, #3c3836, #ebdbb2, #928374
+    inactive_colors=#ebdbb2, #3c3836, #5a524c, #45403d, #282828, #32302f, #ebdbb2, #ebdbb2, #ebdbb2, #32302f, #282828, #282828, #83a598, #282828, #83a598, #d3869b, #3c3836, #3c3836, #ebdbb2, #928374
   '';
   xdg.dataFile."darkman/themes/dark/qt6ct.conf".text = ''
     [ColorScheme]
-    active_colors=#d4be98,#32302f,#504945,#3c3836,#1d2021,#282828,#d4be98,#ddc7a1,#d4be98,#282828,#1d2021,#1d2021,#7daea3,#1d2021,#7daea3,#d3869b,#32302f,#32302f,#d4be98,#928374,#7daea3
-    disabled_colors=#d4be98,#32302f,#504945,#3c3836,#1d2021,#282828,#d4be98,#ddc7a1,#d4be98,#282828,#1d2021,#1d2021,#7daea3,#1d2021,#7daea3,#d3869b,#32302f,#32302f,#d4be98,#928374,#7daea3
-    inactive_colors=#d4be98,#32302f,#504945,#3c3836,#1d2021,#282828,#d4be98,#ddc7a1,#d4be98,#282828,#1d2021,#1d2021,#7daea3,#1d2021,#7daea3,#d3869b,#32302f,#32302f,#d4be98,#928374,#7daea3
+    active_colors=#ebdbb2,#3c3836,#5a524c,#45403d,#282828,#32302f,#ebdbb2,#ebdbb2,#ebdbb2,#32302f,#282828,#282828,#83a598,#282828,#83a598,#d3869b,#3c3836,#3c3836,#ebdbb2,#928374,#83a598
+    disabled_colors=#ebdbb2,#3c3836,#5a524c,#45403d,#282828,#32302f,#ebdbb2,#ebdbb2,#ebdbb2,#32302f,#282828,#282828,#83a598,#282828,#83a598,#d3869b,#3c3836,#3c3836,#ebdbb2,#928374,#83a598
+    inactive_colors=#ebdbb2,#3c3836,#5a524c,#45403d,#282828,#32302f,#ebdbb2,#ebdbb2,#ebdbb2,#32302f,#282828,#282828,#83a598,#282828,#83a598,#d3869b,#3c3836,#3c3836,#ebdbb2,#928374,#83a598
   '';
   xdg.dataFile."darkman/themes/dark/tmux.conf".text = ''
     set-option -g status-position "bottom"
-    set-option -g status-style bg=#32302f,fg=#d4be98
-    set-option -g status-left '#[bg=#32302f,fg=#d4be98,bold]#{?client_prefix,,  nyx  }#[bg=#7daea3,fg=#1d2021,bold]#{?client_prefix,  void  ,}'
+    set-option -g status-style bg=#3c3836,fg=#ebdbb2
+    set-option -g status-left '#[bg=#3c3836,fg=#ebdbb2,bold]#{?client_prefix,,  nyx  }#[bg=#83a598,fg=#282828,bold]#{?client_prefix,  void  ,}'
     set-option -g status-right ' Session #S '
     set-option -g window-status-format ' #I #W '
-    set-option -g window-status-current-format '#[bg=#7daea3,fg=#1d2021] #I #W#{?window_zoomed_flag, *Z , }'
+    set-option -g window-status-current-format '#[bg=#83a598,fg=#282828] #I #W#{?window_zoomed_flag, *Z , }'
   '';
   xdg.dataFile."darkman/themes/dark/waybar.css".text = ''
-    @define-color bg-main #1d2021;
-    @define-color bg-alt #32302f;
-    @define-color bg-active #7daea3;
+    @define-color bg-main #282828;
+    @define-color bg-alt #3c3836;
+    @define-color bg-active #83a598;
 
-    @define-color fg-main #d4be98;
+    @define-color fg-main #ebdbb2;
     @define-color fg-dim #a89984;
 
-    @define-color sel-bg #7daea3;
-    @define-color sel-fg #1d2021;
+    @define-color sel-bg #83a598;
+    @define-color sel-fg #282828;
 
-    @define-color border-main #504945;
-    @define-color border-soft #3c3836;
-    @define-color border-sel #ea6962;
+    @define-color border-main #5a524c;
+    @define-color border-soft #45403d;
+    @define-color border-sel #fb4934;
 
-    @define-color red #ea6962;
-    @define-color yellow #d8a657;
-    @define-color yellow-soft #e78a4e;
-    @define-color green #a9b665;
-    @define-color blue #7daea3;
-    @define-color cyan #89b482;
+    @define-color red #fb4934;
+    @define-color yellow #fabd2f;
+    @define-color yellow-soft #fe8019;
+    @define-color green #b8bb26;
+    @define-color blue #83a598;
+    @define-color cyan #8ec07c;
     @define-color magenta #d3869b;
 
-    @define-color accent #7daea3;
+    @define-color accent #83a598;
   '';
   xdg.dataFile."darkman/themes/dark/zathura".text = ''
-    set notification-error-bg "#ea6962ff"
-    set notification-error-fg "#ddc7a1ff"
-    set notification-warning-bg "#d8a657ff"
-    set notification-warning-fg "#1d2021ff"
-    set notification-bg "#1d2021ff"
-    set notification-fg "#d4be98ff"
-    set completion-bg "#1d2021ff"
+    set notification-error-bg "#fb4934ff"
+    set notification-error-fg "#ebdbb2ff"
+    set notification-warning-bg "#fabd2fff"
+    set notification-warning-fg "#282828ff"
+    set notification-bg "#282828ff"
+    set notification-fg "#ebdbb2ff"
+    set completion-bg "#282828ff"
     set completion-fg "#a89984ff"
-    set completion-group-bg "#1d2021ff"
+    set completion-group-bg "#282828ff"
     set completion-group-fg "#a89984ff"
-    set completion-highlight-bg "#7daea3ff"
-    set completion-highlight-fg "#1d2021ff"
-    set index-bg "#1d2021ff"
-    set index-fg "#d4be98ff"
-    set index-active-bg "#7daea3ff"
-    set index-active-fg "#1d2021ff"
-    set inputbar-bg "#1d2021ff"
-    set inputbar-fg "#d4be98ff"
-    set statusbar-bg "#32302fff"
-    set statusbar-fg "#d4be98ff"
-    set highlight-color "#d8a657cc"
-    set highlight-active-color "#e78a4eff"
-    set default-bg "#1d2021ff"
-    set default-fg "#d4be98ff"
+    set completion-highlight-bg "#83a598ff"
+    set completion-highlight-fg "#282828ff"
+    set index-bg "#282828ff"
+    set index-fg "#ebdbb2ff"
+    set index-active-bg "#83a598ff"
+    set index-active-fg "#282828ff"
+    set inputbar-bg "#282828ff"
+    set inputbar-fg "#ebdbb2ff"
+    set statusbar-bg "#3c3836ff"
+    set statusbar-fg "#ebdbb2ff"
+    set highlight-color "#fabd2fcc"
+    set highlight-active-color "#fe8019ff"
+    set default-bg "#282828ff"
+    set default-fg "#ebdbb2ff"
     set render-loading true
-    set render-loading-fg "#d4be98ff"
-    set render-loading-bg "#1d2021ff"
+    set render-loading-fg "#ebdbb2ff"
+    set render-loading-bg "#282828ff"
 
-    set recolor-lightcolor "#1d2021ff"
-    set recolor-darkcolor "#d4be98ff"
+    set recolor-lightcolor "#282828ff"
+    set recolor-darkcolor "#ebdbb2ff"
   '';
   xdg.dataFile."darkman/themes/light/bg-hex".text = ''
-    f9f5d7
+    fbf1c7
   '';
   xdg.dataFile."darkman/themes/light/btop.theme".text = ''
-    theme[main_bg]="#f9f5d7"
-    theme[main_fg]="#654735"
-    theme[title]="#4f3829"
-    theme[hi_fg]="#c14a4a"
-    theme[selected_bg]="#ebdbb2"
-    theme[selected_fg]="#4f3829"
+    theme[main_bg]="#fbf1c7"
+    theme[main_fg]="#3c3836"
+    theme[title]="#3c3836"
+    theme[hi_fg]="#9d0006"
+    theme[selected_bg]="#ddccab"
+    theme[selected_fg]="#3c3836"
     theme[inactive_fg]="#7c6f64"
     theme[graph_text]="#7c6f64"
-    theme[proc_misc]="#6c782e"
+    theme[proc_misc]="#79740e"
 
     theme[cpu_box]="#a89984"
     theme[mem_box]="#a89984"
@@ -269,35 +269,35 @@
     theme[proc_box]="#a89984"
     theme[div_line]="#a89984"
 
-    theme[temp_start]="#6c782e"
-    theme[temp_mid]="#b47109"
-    theme[temp_end]="#c14a4a"
+    theme[temp_start]="#79740e"
+    theme[temp_mid]="#b57614"
+    theme[temp_end]="#9d0006"
 
-    theme[cpu_start]="#6c782e"
-    theme[cpu_mid]="#b47109"
-    theme[cpu_end]="#c14a4a"
+    theme[cpu_start]="#79740e"
+    theme[cpu_mid]="#b57614"
+    theme[cpu_end]="#9d0006"
 
-    theme[free_start]="#6c782e"
+    theme[free_start]="#79740e"
     theme[free_mid]=""
     theme[free_end]=""
 
-    theme[cached_start]="#4c7a5d"
+    theme[cached_start]="#427b58"
     theme[cached_mid]=""
     theme[cached_end]=""
 
-    theme[available_start]="#45707a"
+    theme[available_start]="#076678"
     theme[available_mid]=""
     theme[available_end]=""
 
-    theme[used_start]="#c14a4a"
+    theme[used_start]="#9d0006"
     theme[used_mid]=""
     theme[used_end]=""
 
-    theme[download_start]="#b47109"
+    theme[download_start]="#b57614"
     theme[download_mid]=""
     theme[download_end]=""
 
-    theme[upload_start]="#945e80"
+    theme[upload_start]="#8f3f71"
     theme[upload_mid]=""
     theme[upload_end]=""
 
@@ -307,53 +307,53 @@
     set color_win_bg=default
 
     set color_cmdline_bg=default
-    set color_cmdline_fg=95
-    set color_error=131
+    set color_cmdline_fg=237
+    set color_error=88
     set color_info=136
-    set color_separator=144
+    set color_separator=250
 
-    set color_statusline_bg=187
-    set color_statusline_fg=95
-    set color_statusline_progress_bg=187
-    set color_statusline_progress_fg=66
+    set color_statusline_bg=223
+    set color_statusline_fg=237
+    set color_statusline_progress_bg=223
+    set color_statusline_progress_fg=24
 
-    set color_titleline_bg=187
-    set color_titleline_fg=66
+    set color_titleline_bg=223
+    set color_titleline_fg=24
 
-    set color_win_title_bg=187
-    set color_win_title_fg=66
+    set color_win_title_bg=223
+    set color_win_title_fg=24
 
-    set color_win_cur=66
+    set color_win_cur=24
 
-    set color_win_cur_sel_bg=187
-    set color_win_cur_sel_fg=66
+    set color_win_cur_sel_bg=223
+    set color_win_cur_sel_fg=24
 
     set color_win_inactive_cur_sel_bg=default
-    set color_win_inactive_cur_sel_fg=244
+    set color_win_inactive_cur_sel_fg=243
 
-    set color_win_sel_bg=187
-    set color_win_sel_fg=95
+    set color_win_sel_bg=223
+    set color_win_sel_fg=237
 
     set color_win_inactive_sel_bg=default
-    set color_win_inactive_sel_fg=244
+    set color_win_inactive_sel_fg=243
 
-    set color_win_dir=65
+    set color_win_dir=24
   '';
   xdg.dataFile."darkman/themes/light/fuzzel.ini".text = ''
     [colors]
-    background=f9f5d7cc
-    text=654735ff
+    background=fbf1c7cc
+    text=3c3836ff
     placeholder=928374ff
-    input=654735ff
-    match=b47109ff
-    selection=ebdbb2ff
-    selection-text=4f3829ff
-    selection-match=45707aff
+    input=3c3836ff
+    match=b57614ff
+    selection=ddccabff
+    selection-text=3c3836ff
+    selection-match=076678ff
     counter=7c6f64ff
-    border=b47109ff
+    border=b57614ff
   '';
   xdg.dataFile."darkman/themes/light/fzf".text = ''
-    --color=light --color=fg:#654735,bg:#f9f5d7,hl:#45707a --color=fg+:#654735,bg+:#f2e5bc,hl+:#45707a --color=info:#b47109,prompt:#b47109,pointer:#c14a4a --color=marker:#c14a4a,spinner:#4c7a5d,header:#45707a
+    --color=light --color=fg:#3c3836,bg:#fbf1c7,hl:#076678 --color=fg+:#3c3836,bg+:#eee0b7,hl+:#076678 --color=info:#b57614,prompt:#b57614,pointer:#9d0006 --color=marker:#9d0006,spinner:#427b58,header:#076678
   '';
   xdg.dataFile."darkman/themes/light/gtk.ini".text = ''
     [Settings]
@@ -363,7 +363,7 @@
   '';
   xdg.dataFile."darkman/themes/light/imv".text = ''
     [options]
-    background = #f9f5d7
+    background = #fbf1c7
     overlay = false
     overlay_font = monospace:14
 
@@ -379,123 +379,123 @@
     <y> = exec wl-copy < "$imv_current_file"
   '';
   xdg.dataFile."darkman/themes/light/mako".text = ''
-    background-color=#f2e5bc
-    text-color=#654735
+    background-color=#eee0b7
+    text-color=#3c3836
     border-color=#a89984
 
     [urgency=low]
-    background-color=#eee0b7
+    background-color=#e5d5ad
     text-color=#7c6f64
-    border-color=#ebdbb2
+    border-color=#ddccab
     default-timeout=3000
 
     [urgency=normal]
-    background-color=#f2e5bc
-    text-color=#654735
-    border-color=#45707a
+    background-color=#eee0b7
+    text-color=#3c3836
+    border-color=#076678
     default-timeout=5000
 
     [urgency=critical]
-    background-color=#f2d3c0
-    text-color=#c14a4a
-    border-color=#c14a4a
+    background-color=#f9e0bb
+    text-color=#9d0006
+    border-color=#9d0006
     default-timeout=8000
   '';
   xdg.dataFile."darkman/themes/light/mango.conf".text = ''
-    # MangoWM Theme - Light (Gruvbox)
-    root_color=0xf9f5d7ff
+    # MangoWM Theme - Light (Gruvbox original, medium)
+    root_color=0xfbf1c7ff
     border_color=0xa89984ff
-    focus_color=0xb47109ff
-    drop_color=0x6c782e55
-    split_color=0xc35e0aff
-    maximized_screen_color=0x4c7a5dff
-    urgent_color=0xc14a4aff
-    scratchpad_color=0x45707aff
-    global_color=0x945e80ff
-    overlay_color=0x4c7a5dff
+    focus_color=0xb57614ff
+    drop_color=0x79740e55
+    split_color=0xaf3a03ff
+    maximized_screen_color=0x427b58ff
+    urgent_color=0x9d0006ff
+    scratchpad_color=0x076678ff
+    global_color=0x8f3f71ff
+    overlay_color=0x427b58ff
 
     dim_enable=1
     dim_focused_color=0x00000000
-    dim_unfocused_color=0x6547351a
+    dim_unfocused_color=0x3c38361a
 
     env=GTK_THEME,Adwaita
   '';
   xdg.dataFile."darkman/themes/light/qt5ct.conf".text = ''
     [ColorScheme]
-    active_colors=#654735, #f2e5bc, #f5edca, #eee0b7, #a89984, #ebdbb2, #654735, #4f3829, #654735, #f5edca, #f9f5d7, #a89984, #45707a, #f9f5d7, #45707a, #945e80, #f2e5bc, #f2e5bc, #654735, #7c6f64
-    disabled_colors=#654735, #f2e5bc, #f5edca, #eee0b7, #a89984, #ebdbb2, #654735, #4f3829, #654735, #f5edca, #f9f5d7, #a89984, #45707a, #f9f5d7, #45707a, #945e80, #f2e5bc, #f2e5bc, #654735, #7c6f64
-    inactive_colors=#654735, #f2e5bc, #f5edca, #eee0b7, #a89984, #ebdbb2, #654735, #4f3829, #654735, #f5edca, #f9f5d7, #a89984, #45707a, #f9f5d7, #45707a, #945e80, #f2e5bc, #f2e5bc, #654735, #7c6f64
+    active_colors=#3c3836, #eee0b7, #f4e8be, #e5d5ad, #a89984, #ddccab, #3c3836, #3c3836, #3c3836, #f4e8be, #fbf1c7, #a89984, #076678, #fbf1c7, #076678, #8f3f71, #eee0b7, #eee0b7, #3c3836, #7c6f64
+    disabled_colors=#3c3836, #eee0b7, #f4e8be, #e5d5ad, #a89984, #ddccab, #3c3836, #3c3836, #3c3836, #f4e8be, #fbf1c7, #a89984, #076678, #fbf1c7, #076678, #8f3f71, #eee0b7, #eee0b7, #3c3836, #7c6f64
+    inactive_colors=#3c3836, #eee0b7, #f4e8be, #e5d5ad, #a89984, #ddccab, #3c3836, #3c3836, #3c3836, #f4e8be, #fbf1c7, #a89984, #076678, #fbf1c7, #076678, #8f3f71, #eee0b7, #eee0b7, #3c3836, #7c6f64
   '';
   xdg.dataFile."darkman/themes/light/qt6ct.conf".text = ''
     [ColorScheme]
-    active_colors=#654735,#f2e5bc,#f5edca,#eee0b7,#a89984,#ebdbb2,#654735,#4f3829,#654735,#f5edca,#f9f5d7,#a89984,#45707a,#f9f5d7,#45707a,#945e80,#f2e5bc,#f2e5bc,#654735,#7c6f64,#45707a
-    disabled_colors=#654735,#f2e5bc,#f5edca,#eee0b7,#a89984,#ebdbb2,#654735,#4f3829,#654735,#f5edca,#f9f5d7,#a89984,#45707a,#f9f5d7,#45707a,#945e80,#f2e5bc,#f2e5bc,#654735,#7c6f64,#45707a
-    inactive_colors=#654735,#f2e5bc,#f5edca,#eee0b7,#a89984,#ebdbb2,#654735,#4f3829,#654735,#f5edca,#f9f5d7,#a89984,#45707a,#f9f5d7,#45707a,#945e80,#f2e5bc,#f2e5bc,#654735,#7c6f64,#45707a
+    active_colors=#3c3836,#eee0b7,#f4e8be,#e5d5ad,#a89984,#ddccab,#3c3836,#3c3836,#3c3836,#f4e8be,#fbf1c7,#a89984,#076678,#fbf1c7,#076678,#8f3f71,#eee0b7,#eee0b7,#3c3836,#7c6f64,#076678
+    disabled_colors=#3c3836,#eee0b7,#f4e8be,#e5d5ad,#a89984,#ddccab,#3c3836,#3c3836,#3c3836,#f4e8be,#fbf1c7,#a89984,#076678,#fbf1c7,#076678,#8f3f71,#eee0b7,#eee0b7,#3c3836,#7c6f64,#076678
+    inactive_colors=#3c3836,#eee0b7,#f4e8be,#e5d5ad,#a89984,#ddccab,#3c3836,#3c3836,#3c3836,#f4e8be,#fbf1c7,#a89984,#076678,#fbf1c7,#076678,#8f3f71,#eee0b7,#eee0b7,#3c3836,#7c6f64,#076678
   '';
   xdg.dataFile."darkman/themes/light/tmux.conf".text = ''
     set-option -g status-position "bottom"
-    set-option -g status-style bg=#f2e5bc,fg=#654735
-    set-option -g status-left '#[bg=#f2e5bc,fg=#654735,bold]#{?client_prefix,,  nyx  }#[bg=#45707a,fg=#f9f5d7,bold]#{?client_prefix,  void  ,}'
+    set-option -g status-style bg=#eee0b7,fg=#3c3836
+    set-option -g status-left '#[bg=#eee0b7,fg=#3c3836,bold]#{?client_prefix,,  nyx  }#[bg=#076678,fg=#fbf1c7,bold]#{?client_prefix,  void  ,}'
     set-option -g status-right ' Session #S '
     set-option -g window-status-format ' #I #W '
-    set-option -g window-status-current-format '#[bg=#45707a,fg=#f9f5d7] #I #W#{?window_zoomed_flag, *Z , }'
+    set-option -g window-status-current-format '#[bg=#076678,fg=#fbf1c7] #I #W#{?window_zoomed_flag, *Z , }'
   '';
   xdg.dataFile."darkman/themes/light/waybar.css".text = ''
-    @define-color bg-main #f9f5d7;
-    @define-color bg-alt #f2e5bc;
-    @define-color bg-active #45707a;
+    @define-color bg-main #fbf1c7;
+    @define-color bg-alt #eee0b7;
+    @define-color bg-active #076678;
 
-    @define-color fg-main #654735;
+    @define-color fg-main #3c3836;
     @define-color fg-dim #7c6f64;
 
-    @define-color sel-bg #45707a;
-    @define-color sel-fg #f9f5d7;
+    @define-color sel-bg #076678;
+    @define-color sel-fg #fbf1c7;
 
     @define-color border-main #a89984;
-    @define-color border-soft #ebdbb2;
-    @define-color border-sel #c14a4a;
+    @define-color border-soft #ddccab;
+    @define-color border-sel #9d0006;
 
-    @define-color red #c14a4a;
-    @define-color yellow #b47109;
-    @define-color yellow-soft #c35e0a;
-    @define-color green #6c782e;
-    @define-color blue #45707a;
-    @define-color cyan #4c7a5d;
-    @define-color magenta #945e80;
+    @define-color red #9d0006;
+    @define-color yellow #b57614;
+    @define-color yellow-soft #af3a03;
+    @define-color green #79740e;
+    @define-color blue #076678;
+    @define-color cyan #427b58;
+    @define-color magenta #8f3f71;
 
-    @define-color accent #45707a;
+    @define-color accent #076678;
   '';
   xdg.dataFile."darkman/themes/light/zathura".text = ''
-    set notification-error-bg "#c14a4aff"
-    set notification-error-fg "#f9f5d7ff"
-    set notification-warning-bg "#b47109ff"
-    set notification-warning-fg "#f9f5d7ff"
-    set notification-bg "#f9f5d7ff"
-    set notification-fg "#654735ff"
-    set completion-bg "#f9f5d7ff"
+    set notification-error-bg "#9d0006ff"
+    set notification-error-fg "#fbf1c7ff"
+    set notification-warning-bg "#b57614ff"
+    set notification-warning-fg "#fbf1c7ff"
+    set notification-bg "#fbf1c7ff"
+    set notification-fg "#3c3836ff"
+    set completion-bg "#fbf1c7ff"
     set completion-fg "#7c6f64ff"
-    set completion-group-bg "#f9f5d7ff"
+    set completion-group-bg "#fbf1c7ff"
     set completion-group-fg "#7c6f64ff"
-    set completion-highlight-bg "#45707aff"
-    set completion-highlight-fg "#f9f5d7ff"
-    set index-bg "#f9f5d7ff"
-    set index-fg "#654735ff"
-    set index-active-bg "#45707aff"
-    set index-active-fg "#f9f5d7ff"
-    set inputbar-bg "#f9f5d7ff"
-    set inputbar-fg "#654735ff"
-    set statusbar-bg "#f2e5bcff"
-    set statusbar-fg "#654735ff"
-    set highlight-color "#b47109cc"
-    set highlight-active-color "#c35e0aff"
-    set default-bg "#f9f5d7ff"
-    set default-fg "#654735ff"
+    set completion-highlight-bg "#076678ff"
+    set completion-highlight-fg "#fbf1c7ff"
+    set index-bg "#fbf1c7ff"
+    set index-fg "#3c3836ff"
+    set index-active-bg "#076678ff"
+    set index-active-fg "#fbf1c7ff"
+    set inputbar-bg "#fbf1c7ff"
+    set inputbar-fg "#3c3836ff"
+    set statusbar-bg "#eee0b7ff"
+    set statusbar-fg "#3c3836ff"
+    set highlight-color "#b57614cc"
+    set highlight-active-color "#af3a03ff"
+    set default-bg "#fbf1c7ff"
+    set default-fg "#3c3836ff"
     set render-loading true
-    set render-loading-fg "#654735ff"
-    set render-loading-bg "#f9f5d7ff"
+    set render-loading-fg "#3c3836ff"
+    set render-loading-bg "#fbf1c7ff"
 
-    set recolor-lightcolor "#f9f5d7ff"
-    set recolor-darkcolor "#654735ff"
+    set recolor-lightcolor "#fbf1c7ff"
+    set recolor-darkcolor "#3c3836ff"
   '';
   xdg.dataFile."darkman/bin/theme-set".text = ''
     #!/bin/sh

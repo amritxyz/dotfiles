@@ -3,76 +3,84 @@
 {
   xdg.configFile."aerc/aerc.conf".text = ''
     [ui]
-    styleset-name=gruvbox-material-hard
+    styleset-name=gruvbox-material-medium
+
+    [filters]
+    text/plain=colorize
+    text/calendar=calendar
+    message/delivery-status=colorize
+    message/rfc822=colorize
+    text/html=! html
+    .headers=colorize
   '';
-  xdg.configFile."aerc/stylesets/gruvbox-material-hard".text = ''
+  xdg.configFile."aerc/stylesets/gruvbox-material-medium".text = ''
     *.default=true
     *.normal=true
 
-    default.fg=#d4be98
-    default.bg=#1d2021
+    default.fg=#ebdbb2
+    default.bg=#282828
 
-    border.fg=#504945
-    border.bg=#1d2021
+    border.fg=#5a524c
+    border.bg=#282828
 
-    title.fg=#1d2021
-    title.bg=#7daea3
+    title.fg=#282828
+    title.bg=#83a598
     title.bold=true
-    header.fg=#7daea3
+    header.fg=#83a598
     header.bold=true
 
-    error.fg=#ea6962
+    error.fg=#fb4934
     error.bold=true
-    warning.fg=#d8a657
-    success.fg=#a9b665
+    warning.fg=#fabd2f
+    success.fg=#b8bb26
 
-    statusline*.fg=#d4be98
-    statusline*.bg=#32302f
-    statusline_error.fg=#ea6962
-    statusline_success.fg=#a9b665
+    statusline*.fg=#ebdbb2
+    statusline*.bg=#3c3836
+    statusline_error.fg=#fb4934
+    statusline_success.fg=#b8bb26
 
     # Tabs
-    tab.fg=#d4be98
-    tab.bg=#1d2021
-    tab.selected.fg=#1d2021
-    tab.selected.bg=#7daea3
+    tab.fg=#ebdbb2
+    tab.bg=#282828
+    tab.selected.fg=#282828
+    tab.selected.bg=#83a598
     tab.selected.bold=true
 
     # Message list
-    msglist_default.fg=#d4be98
+    msglist_default.fg=#ebdbb2
     msglist_unread.bold=true
-    msglist_unread.fg=#ddc7a1
+    msglist_unread.fg=#ebdbb2
     msglist_read.fg=#a89984
-    msglist_flagged.fg=#d8a657
+    msglist_flagged.fg=#fabd2f
     msglist_deleted.fg=#7c6f64
-    msglist_marked.fg=#1d2021
-    msglist_marked.bg=#d8a657
-    msglist_answered.fg=#a9b665
+    msglist_marked.fg=#282828
+    msglist_marked.bg=#fabd2f
+    msglist_answered.fg=#b8bb26
     msglist_pill.bg=#45403d
 
     # Selected row: dark text on teal
-    msglist*.selected.fg=#1d2021
-    msglist*.selected.bg=#7daea3
+    msglist*.selected.fg=#282828
+    msglist*.selected.bg=#83a598
     msglist*.selected.reverse=false
 
     # Folder list
-    dirlist_default.fg=#d4be98
-    dirlist_unread.fg=#d8a657
-    dirlist_recent.fg=#a9b665
-    dirlist*.selected.fg=#1d2021
-    dirlist*.selected.bg=#7daea3
+    dirlist_default.fg=#ebdbb2
+    dirlist_unread.fg=#fabd2f
+    dirlist_recent.fg=#b8bb26
+    dirlist*.selected.fg=#282828
+    dirlist*.selected.bg=#83a598
     dirlist*.selected.reverse=false
 
     # Completion / selectors
-    completion_default.bg=#32302f
-    completion_pill.bg=#7daea3
-    selector_default.fg=#d4be98
+    completion_default.bg=#3c3836
+    completion_pill.bg=#83a598
+    selector_default.fg=#ebdbb2
     selector_chooser.bold=true
-    selector_focused.fg=#1d2021
-    selector_focused.bg=#7daea3
+    selector_focused.fg=#282828
+    selector_focused.bg=#83a598
 
     # Message parts
-    part_mimetype.fg=#7daea3
-    part_filename.fg=#d8a657
+    part_mimetype.fg=#83a598
+    part_filename.fg=#fabd2f
   '';
 }

@@ -34,12 +34,13 @@ in
   fonts.packages = with pkgs; [
     hack-font dejavu_fonts liberation_ttf carlito caladea nerd-fonts.symbols-only
     inter noto-fonts noto-fonts-color-emoji gyre-fonts
+    noto-fonts-cjk-sans noto-fonts-cjk-serif
   ];
 
   fonts.fontconfig.defaultFonts = {
-    monospace = [ "Hack" ];
-    sansSerif = [ "Inter" ];
-    serif = [ "Noto Serif" ];
+    monospace = [ "Hack" "Noto Sans Mono CJK JP" ];
+    sansSerif = [ "Inter" "Noto Sans CJK JP" ];
+    serif = [ "Noto Serif" "Noto Serif CJK JP" ];
     emoji = [ "Noto Color Emoji" ];
   };
 
